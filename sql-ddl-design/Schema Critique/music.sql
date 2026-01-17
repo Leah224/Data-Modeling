@@ -31,3 +31,46 @@ VALUES
   ('Moves Like Jagger', 201, '06-21-2011', '{"Maroon 5", "Christina Aguilera"}', 'Hands All Over', '{"Shellback", "Benny Blanco"}'),
   ('Complicated', 244, '05-14-2002', '{"Avril Lavigne"}', 'Let Go', '{"The Matrix"}'),
   ('Say My Name', 240, '11-07-1999', '{"Destiny''s Child"}', 'The Writing''s on the Wall', '{"Darkchild"}');
+
+
+--WORK: 
+--Issues:
+--Artists and producers stored as arrays
+--Albums stored as text
+--Cannot properly model many-to-many relationships
+
+CREATE TABLE artists (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE albums (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    release_date DATE
+);
+
+CREATE TABLE songs (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    duration_in_seconds INTEGER NOT NULL,
+    album_id INTEGER REFERENCES albums(id)
+);
+
+CREATE TABLE song_artists (
+    song_id INTEGER REFERENCES songs(id),
+    artist_id INTEGER REFERENCES artists(id),
+    PRIMARY KEY (song_id, artist_id)
+);
+
+CREATE TABLE producers (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE song_producers (
+    song_id INTEGER REFERENCES songs(id),
+    producer_id INTEGER REFERENCES producers(id),
+    PRIMARY KEY (song_id, producer_id)
+);
+

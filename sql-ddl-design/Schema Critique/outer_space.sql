@@ -26,3 +26,34 @@ VALUES
   ('Neptune', 164.8, 'The Sun', 'Milky Way', '{"Naiad", "Thalassa", "Despina", "Galatea", "Larissa", "S/2004 N 1", "Proteus", "Triton", "Nereid", "Halimede", "Sao", "Laomedeia", "Psamathe", "Neso"}'),
   ('Proxima Centauri b', 0.03, 'Proxima Centauri', 'Milky Way', '{}'),
   ('Gliese 876 b', 0.23, 'Gliese 876', 'Milky Way', '{}');
+
+
+--WORK: 
+--Issues
+--Galaxy stored as text
+--Moons stored as arrays
+--Orbit relationships not normalized
+
+CREATE TABLE galaxies (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE stars (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL,
+    galaxy_id INTEGER REFERENCES galaxies(id)
+);
+
+CREATE TABLE planets (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    orbital_period_in_years FLOAT NOT NULL,
+    star_id INTEGER REFERENCES stars(id)
+);
+
+CREATE TABLE moons (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    planet_id INTEGER REFERENCES planets(id)
+);
